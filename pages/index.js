@@ -25,12 +25,13 @@ export default function Home() {
   const [minutes, setMinutes] = useState(null);
 
   useEffect(() => {
-    setMinutes(getAge());
+    const initial = setTimeout(() => setMinutes(getAge()), 0);
     const id = setInterval(() => {
       setMinutes(getAge());
     }, 60 * 1000);
 
     return () => {
+      clearTimeout(initial);
       clearInterval(id);
     };
   }, []);
